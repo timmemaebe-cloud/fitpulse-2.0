@@ -1,0 +1,20 @@
+import { NextResponse } from 'next/server';
+
+export async function GET(request) {
+  const authHeader = request.headers.get('authorization');
+  if (process.env.CRON_SECRET && authHeader !== 'Bearer ' + process.env.CRON_SECRET) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  var days = ['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+  var focuses = ['Rustdag','Kracht + Core','Cardio + Benen','Kracht + Balance','Full Body','Lower + Upper','Actief herstel'];
+  var dayIdx = new Date().getDay();
+
+  var payload = {
+    title: 'FitPulse – Tijd voor je workout!',
+    body: days[dayIdx] + ': ' + focuses[dayIdx] + '. Kom op, jij kan dit!',
+    url: '/',
+  };
+
+  return NextResponse.json({ success: true, payload: payload });
+}

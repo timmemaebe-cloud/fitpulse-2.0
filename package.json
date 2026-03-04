@@ -1,0 +1,18 @@
+import { NextResponse } from 'next/server';
+
+const subscriptions = [];
+
+export async function POST(request) {
+  try {
+    const subscription = await request.json();
+    const exists = subscriptions.find(function(s) { return s.endpoint === subscription.endpoint; });
+    if (!exists) subscriptions.push(subscription);
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    return NextResponse.json({ success: false }, { status: 400 });
+  }
+}
+
+export async function GET() {
+  return NextResponse.json({ count: subscriptions.length });
+}
